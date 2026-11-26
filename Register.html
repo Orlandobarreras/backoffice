@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Crea tu cuenta para administrar tu portafolio.">
+  <title>Crear cuenta</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="acceso">
+  <a class="saltar" href="#contenido">Saltar al formulario</a>
+
+  <main class="tarjeta" id="contenido">
+    <a class="logo" href="index.html">BACKOFFICEE</a>
+
+    <header>
+      <h1 class="titulo">Crear cuenta</h1>
+      <p class="subtitulo">Empieza a publicar tu trabajo.</p>
+    </header>
+
+    <p id="mensaje" class="mensaje" role="alert" hidden></p>
+
+    <form id="register-form" class="formulario" method="post">
+      <div class="campo">
+        <label class="etiqueta" for="name">Nombre completo</label>
+        <input class="entrada" type="text" id="name" name="name"
+               autocomplete="name" minlength="6" required>
+      </div>
+
+      <div class="campo">
+        <label class="etiqueta" for="itsonId">ID ITSON</label>
+        <input class="entrada" type="text" id="itsonId" name="itsonId"
+               inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
+               placeholder="Ej. 216578" aria-describedby="itson-ayuda" required>
+        <span class="ayuda" id="itson-ayuda">6 dígitos, solo números.</span>
+      </div>
+
+      <div class="campo">
+        <label class="etiqueta" for="email">Correo electrónico</label>
+        <input class="entrada" type="email" id="email" name="email"
+               autocomplete="email" required>
+      </div>
+
+      <div class="campo">
+        <label class="etiqueta" for="password">Contraseña</label>
+        <input class="entrada" type="password" id="password" name="password"
+               autocomplete="new-password" minlength="6"
+               aria-describedby="password-hint" required>
+        <span class="ayuda" id="password-hint">Mínimo 6 caracteres.</span>
+      </div>
+
+      <div class="campo">
+        <label class="etiqueta" for="password-confirm">Confirmar contraseña</label>
+        <input class="entrada" type="password" id="password-confirm" name="password_confirm"
+               autocomplete="new-password" minlength="6" required>
+      </div>
+
+      <button class="boton" type="submit">Crear cuenta</button>
+    </form>
+
+    <p class="pie">¿Ya tienes cuenta? <a href="index.html">Inicia sesión</a></p>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

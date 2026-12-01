@@ -7,8 +7,8 @@ const btnCancelar = document.getElementById("btn-cancelar-proyecto");
 const btnGuardar = document.getElementById("btn-guardar-proyecto");
 
 let proyectos = [];
-let idEditando = null; 
-let proyectoOriginal = null; 
+let idEditando = null;
+let proyectoOriginal = null;
 
 async function pedir(ruta, opciones = {}) {
   const headers = { "auth-token": localStorage.getItem(TOKEN_KEY) };
@@ -40,29 +40,6 @@ function urlSegura(texto) {
 function tecnologiasDe(proyecto) {
   if (Array.isArray(proyecto.technologies)) return proyecto.technologies;
   return proyecto.technologies ? [proyecto.technologies] : [];
-}
-
-function usuarioGuardado() {
-  try {
-    return JSON.parse(localStorage.getItem(USER_KEY)) || {};
-  } catch {
-    return {};
-  }
-}
-
-function obtenerUserId() {
-  const usuario = usuarioGuardado();
-  if (usuario.id || usuario._id) return usuario.id || usuario._id;
-
-  try {
-    const base64 = localStorage.getItem(TOKEN_KEY).split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-    const datos = JSON.parse(atob(base64));
-    const id = datos._id || datos.id || datos.userId;
-    if (id) return id;
-  } catch {
-  }
-
-  return proyectos.length ? proyectos[0].userId : null;
 }
 
 async function cargarProyectos() {
@@ -186,9 +163,6 @@ formProyecto.addEventListener("submit", async (e) => {
   };
   if (repositorio) datos.repository = repositorio;
 
-  const userId = (proyectoOriginal && proyectoOriginal.userId) || obtenerUserId();
-  if (userId) datos.userId = userId;
-
   const ruta = idEditando ? `/projects/${idEditando}` : "/projects";
   const metodo = idEditando ? "PUT" : "POST";
   const textoBoton = btnGuardar.textContent;
@@ -274,6 +248,13 @@ listaProyectos.addEventListener("click", async (e) => {
       console.error(error);
       mostrarMensaje("No se pudo conectar con la API.", "error");
       btnEliminar.disabled = false;
+    }
+  }
+});
+
+if (localStorage.getItem(TOKEN_KEY)) {
+  cargarProyectos();
+}
     }
   }
 });

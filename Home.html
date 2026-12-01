@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Inicio</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    if (!localStorage.getItem("authToken")) {
+      window.location.replace("index.html");
+    }
+  </script>
+</head>
+<body data-protegida="true">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <a class="logo" href="Home.html">BACKOFFICEE</a>
+
+    <nav class="menu" aria-label="Principal">
+      <ul class="listamenu">
+        <li><a class="enlacesmenu" href="Home.html" aria-current="page">Inicio</a></li>
+        <li><a class="enlacesmenu" href="#proyectos-titulo">Proyectos</a></li>
+      </ul>
+    </nav>
+
+    <button id="btn-logout" class="boton boton-borde" type="button">Cerrar sesión</button>
+  </header>
+
+  <main class="principal" id="contenido">
+    <h1 class="tituloprincipal">Bienvenido</h1>
+
+    <p id="mensaje" class="mensaje" role="alert" hidden></p>
+
+    <section id="panel-formulario" class="panel" aria-labelledby="formulario-titulo" hidden>
+      <div class="panel-cabecera">
+        <h2 id="formulario-titulo">Agregar nuevo proyecto</h2>
+      </div>
+
+      <form id="proyecto-form" class="formulario">
+        <div class="campo">
+          <label class="etiqueta" for="proyecto-titulo">Título del proyecto</label>
+          <input class="entrada" type="text" id="proyecto-titulo" name="title" required>
+        </div>
+
+        <div class="campo">
+          <label class="etiqueta" for="proyecto-descripcion">Descripción</label>
+          <textarea class="entrada" id="proyecto-descripcion" name="description" rows="3" required></textarea>
+        </div>
+
+        <div class="campo">
+          <label class="etiqueta" for="proyecto-tecnologias">Tecnologías (separadas por coma)</label>
+          <input class="entrada" type="text" id="proyecto-tecnologias" name="technologies" placeholder="HTML, CSS, JS">
+        </div>
+
+        <div class="campo">
+          <label class="etiqueta" for="proyecto-repositorio">URL del repositorio</label>
+          <input class="entrada" type="url" id="proyecto-repositorio" name="repository" placeholder="https://github.com/...">
+        </div>
+
+        <p id="mensaje-formulario" class="mensaje" role="alert" hidden></p>
+
+        <div class="acciones">
+          <button id="btn-guardar-proyecto" class="boton" type="submit">Guardar proyecto</button>
+          <button id="btn-cancelar-proyecto" class="boton boton-borde" type="button">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="proyectos-titulo">
+      <div class="panel-cabecera">
+        <h2 id="proyectos-titulo">Proyectos registrados</h2>
+        <button id="btn-nuevo-proyecto" class="boton" type="button">+ Nuevo proyecto</button>
+      </div>
+
+      <div class="tablacajas">
+        <table class="tabla">
+          <caption class="oculto">Lista de proyectos registrados</caption>
+          <thead>
+            <tr>
+              <th scope="col">Proyecto</th>
+              <th scope="col">Descripción</th>
+              <th scope="col">Tecnologías</th>
+              <th scope="col">Repositorio</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="lista-proyectos"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+  <script src="proyectos.js"></script>
+</body>
+</html>
